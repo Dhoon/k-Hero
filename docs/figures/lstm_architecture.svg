@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="790" viewBox="0 0 1280 790" font-family="'Malgun Gothic','맑은 고딕','Noto Sans KR','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#37474f"/>
+    </marker>
+    <style>
+      .panel { fill: #ffffff; stroke: #b0bec5; stroke-width: 1.5; }
+      .title { font-size: 17px; font-weight: 700; fill: #1a2b3c; }
+      .data { fill: #eceff1; stroke: #546e7a; stroke-width: 1.5; }
+      .proc { fill: #f5f5f5; stroke: #78909c; stroke-width: 1.2; }
+      .enc { fill: #e3f2fd; stroke: #1565c0; stroke-width: 1.8; }
+      .encin { fill: #ffffff; stroke: #64b5f6; stroke-width: 1.2; }
+      .dec { fill: #f3f6f9; stroke: #78909c; stroke-width: 1.5; stroke-dasharray: 6 4; }
+      .z { fill: #1565c0; stroke: #0d47a1; stroke-width: 1.5; }
+      .head { fill: #fff3e0; stroke: #ef6c00; stroke-width: 1.8; }
+      .out { fill: #fafafa; stroke: #546e7a; stroke-width: 1.5; }
+      .b { font-weight: 700; }
+      .t15 { font-size: 15px; fill: #1a2b3c; }
+      .t13 { font-size: 13px; fill: #263238; }
+      .t12 { font-size: 12px; fill: #37474f; }
+      .t11 { font-size: 11px; fill: #546e7a; }
+      .w { fill: #ffffff; }
+      .c { text-anchor: middle; }
+      .line { stroke: #37474f; stroke-width: 1.6; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="790" fill="#ffffff"/>
+
+  <!-- ===================== (a) 사전학습 ===================== -->
+  <rect class="panel" x="20" y="20" width="1240" height="300" rx="10"/>
+  <text class="title" x="40" y="52">(a) 1단계: 자기지도 사전학습 — LSTM Autoencoder (정상 데이터만 사용)</text>
+
+  <!-- 입력 -->
+  <rect class="data" x="40" y="110" width="150" height="120" rx="8"/>
+  <text class="t15 b c" x="115" y="148">입력 LP 구간</text>
+  <text class="t13 c" x="115" y="170">96 시점 × 4 채널</text>
+  <text class="t11 c" x="115" y="190">15분 간격 · 24시간</text>
+  <text class="t11 c" x="115" y="207">유효 · 지상무효</text>
+  <text class="t11 c" x="115" y="222">진상무효 · 피상 전력량</text>
+
+  <!-- 표준화 -->
+  <rect class="proc" x="220" y="140" width="90" height="60" rx="8"/>
+  <text class="t13 c" x="265" y="166">채널별</text>
+  <text class="t13 c" x="265" y="184">표준화</text>
+
+  <!-- Encoder -->
+  <rect class="enc" x="340" y="90" width="230" height="160" rx="10"/>
+  <text class="t15 b c" x="455" y="113" fill="#0d47a1">Encoder · 양방향 LSTM</text>
+  <rect class="encin" x="355" y="125" width="200" height="48" rx="6"/>
+  <text class="t12 c" x="455" y="145">BiLSTM 1층 (hidden 64 × 2방향)</text>
+  <text class="t11 c" x="455" y="163">출력 96 × 128</text>
+  <rect class="encin" x="355" y="188" width="200" height="48" rx="6"/>
+  <text class="t12 c" x="455" y="208">BiLSTM 2층 (hidden 64 × 2방향)</text>
+  <text class="t11 c" x="455" y="226">출력 96 × 128</text>
+
+  <!-- z -->
+  <rect class="z" x="600" y="135" width="110" height="70" rx="8"/>
+  <text class="t15 b c w" x="655" y="164">요약 벡터 z</text>
+  <text class="t13 c w" x="655" y="186">128차원</text>
+  <text class="t11 c" x="655" y="226">[정방향 마지막 hidden ;</text>
+  <text class="t11 c" x="655" y="241">역방향 마지막 hidden]</text>
+
+  <!-- Decoder -->
+  <rect class="dec" x="740" y="90" width="270" height="160" rx="10"/>
+  <text class="t15 b c" x="875" y="113">Decoder (사전학습 전용)</text>
+  <rect class="proc" x="755" y="122" width="240" height="34" rx="6"/>
+  <text class="t12 c" x="875" y="144">z를 96번 반복 입력 (96 × 128)</text>
+  <rect class="proc" x="755" y="164" width="240" height="34" rx="6"/>
+  <text class="t12 c" x="875" y="186">단방향 LSTM 1층 (hidden 128)</text>
+  <rect class="proc" x="755" y="206" width="240" height="34" rx="6"/>
+  <text class="t12 c" x="875" y="228">Linear 128 → 4</text>
+
+  <!-- 복원 출력 -->
+  <rect class="data" x="1040" y="110" width="180" height="120" rx="8"/>
+  <text class="t15 b c" x="1130" y="162">복원 출력</text>
+  <text class="t13 c" x="1130" y="184">96 × 4</text>
+
+  <!-- 화살표 (a) -->
+  <line class="line" x1="190" y1="170" x2="218" y2="170" marker-end="url(#arrow)"/>
+  <line class="line" x1="310" y1="170" x2="338" y2="170" marker-end="url(#arrow)"/>
+  <line class="line" x1="570" y1="170" x2="598" y2="170" marker-end="url(#arrow)"/>
+  <line class="line" x1="710" y1="170" x2="738" y2="170" marker-end="url(#arrow)"/>
+  <line class="line" x1="1010" y1="170" x2="1038" y2="170" marker-end="url(#arrow)"/>
+
+  <text class="t13" x="600" y="295">손실: MSE(복원 출력, 입력)  ·  학습 후 Decoder는 버리고 Encoder만 (b)에 재사용</text>
+
+  <!-- ===================== (b) 탐지·분류 ===================== -->
+  <rect class="panel" x="20" y="350" width="1240" height="420" rx="10"/>
+  <text class="title" x="40" y="382">(b) 2단계: 공격 탐지 · 유형 분류 — LSTM Joint (최종 모델, 파라미터 143,622개)</text>
+
+  <!-- 입력 -->
+  <rect class="data" x="40" y="500" width="150" height="120" rx="8"/>
+  <text class="t15 b c" x="115" y="538">입력 LP 구간</text>
+  <text class="t13 c" x="115" y="560">96 시점 × 4 채널</text>
+  <text class="t11 c" x="115" y="580">15분 간격 · 24시간</text>
+  <text class="t11 c" x="115" y="597">유효 · 지상무효</text>
+  <text class="t11 c" x="115" y="612">진상무효 · 피상 전력량</text>
+
+  <!-- 표준화 -->
+  <rect class="proc" x="220" y="530" width="90" height="60" rx="8"/>
+  <text class="t13 c" x="265" y="556">채널별</text>
+  <text class="t13 c" x="265" y="574">표준화</text>
+
+  <!-- Encoder -->
+  <rect class="enc" x="340" y="480" width="230" height="160" rx="10"/>
+  <text class="t15 b c" x="455" y="503" fill="#0d47a1">Encoder · 양방향 LSTM</text>
+  <rect class="encin" x="355" y="515" width="200" height="48" rx="6"/>
+  <text class="t12 c" x="455" y="535">BiLSTM 1층 (hidden 64 × 2방향)</text>
+  <text class="t11 c" x="455" y="553">출력 96 × 128</text>
+  <rect class="encin" x="355" y="578" width="200" height="48" rx="6"/>
+  <text class="t12 c" x="455" y="598">BiLSTM 2층 (hidden 64 × 2방향)</text>
+  <text class="t11 c" x="455" y="616">출력 96 × 128</text>
+  <text class="t12 c" x="455" y="662">(a)의 사전학습 가중치로 초기화 → 함께 미세조정</text>
+  <text class="t11 c" x="455" y="680">파라미터 135,168개</text>
+
+  <!-- z -->
+  <rect class="z" x="600" y="525" width="110" height="70" rx="8"/>
+  <text class="t15 b c w" x="655" y="554">요약 벡터 z</text>
+  <text class="t13 c w" x="655" y="576">128차원</text>
+  <text class="t11 c" x="655" y="615">(두 Head가 공유)</text>
+
+  <!-- 분기 -->
+  <path class="line" d="M710,560 H740 V470 H768" marker-end="url(#arrow)"/>
+  <path class="line" d="M740,560 V650 H768" marker-end="url(#arrow)"/>
+
+  <!-- 탐지 Head -->
+  <rect class="head" x="770" y="425" width="300" height="90" rx="10"/>
+  <text class="t15 b c" x="920" y="450" fill="#bf360c">① 탐지 Head · 4,161개</text>
+  <text class="t12 c" x="920" y="474">Linear 128→32 → ReLU → Dropout 0.1</text>
+  <text class="t12 c" x="920" y="494">→ Linear 32→1 → Sigmoid</text>
+
+  <rect class="out" x="1100" y="425" width="140" height="90" rx="8"/>
+  <text class="t15 b c" x="1170" y="453">공격 확률 p</text>
+  <text class="t12 c" x="1170" y="474">(0 ~ 1)</text>
+  <text class="t12 c b" x="1170" y="497">p &gt; 0.391 → 공격</text>
+
+  <!-- 분류 Head -->
+  <rect class="head" x="770" y="605" width="300" height="90" rx="10"/>
+  <text class="t15 b c" x="920" y="630" fill="#bf360c">② 분류 Head · 4,293개</text>
+  <text class="t12 c" x="920" y="654">Linear 128→32 → ReLU → Dropout 0.1</text>
+  <text class="t12 c" x="920" y="674">→ Linear 32→5 → 최댓값 선택</text>
+
+  <rect class="out" x="1100" y="595" width="140" height="110" rx="8"/>
+  <text class="t15 b c" x="1170" y="619">공격 유형 5종</text>
+  <text class="t11 c" x="1170" y="640">Scale Down</text>
+  <text class="t11 c" x="1170" y="656">Ramp</text>
+  <text class="t11 c" x="1170" y="672">Pulse Plateau</text>
+  <text class="t11 c" x="1170" y="688">Replay · Instant Spike</text>
+
+  <line class="line" x1="1070" y1="470" x2="1098" y2="470" marker-end="url(#arrow)"/>
+  <line class="line" x1="1070" y1="650" x2="1098" y2="650" marker-end="url(#arrow)"/>
+
+  <!-- 화살표 (b) -->
+  <line class="line" x1="190" y1="560" x2="218" y2="560" marker-end="url(#arrow)"/>
+  <line class="line" x1="310" y1="560" x2="338" y2="560" marker-end="url(#arrow)"/>
+  <line class="line" x1="570" y1="560" x2="598" y2="560" marker-end="url(#arrow)"/>
+
+  <text class="t13 c" x="640" y="733">학습 손실 = 1.0 × 탐지 BCE + 0.4 × 분류 CE (분류 손실은 공격 샘플에만 적용)</text>
+  <text class="t13 c" x="640" y="755">최종 출력: 공격 확률 · 공격 여부(0/1) · 공격 유형 (정상이면 normal)</text>
+</svg>
