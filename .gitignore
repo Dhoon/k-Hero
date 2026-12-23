@@ -28,3 +28,6 @@ archive/data/**
 archive/checkpoints/**
 !archive/checkpoints/**/
 !archive/checkpoints/**/.gitkeep
+
+# Python 가상환경
+.venv/
